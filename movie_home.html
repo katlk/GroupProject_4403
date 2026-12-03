@@ -13,7 +13,7 @@
     <!--Main body starting with a header and ending with a footer.-->
 
     <body>
-        <!--Navigation bar-->
+<!--Navigation bar-->
         <header>
             <h1>Movie Library</h1>
             <nav>
@@ -22,31 +22,45 @@
             </nav>
         </header>
 <!--Search button-->
-        <label for="searchTerm">Search...</label>
-        <input type="text" id="searchTerm">
-        <button id="btnSearch" type="button">Search</button>
-
-
-        <label for="pageSelect">Page:</label>
-        <select id="pageSelect"></select>
-
-        <div class="results-panel">
-            <div class="movie-box">
-        </div>
-
-        <div class="favorites">Favorites</div>
-
-        <div class="popular_movies">Popular Movies</div>
-
+        <form id="search-form">
+            <input type="text" id="search-input" placeholder="Search for a movie..." required>
+            <button id="search-btn" type="submit">Search</button>
+        </form>
+<!--Genre filter-->
         <label for="Genre">Genre</label>
             <input type="text" id="genreTerm">
             <button id="genreSearch" type="g_button">Search by Genre</button>
-
+        <label for="pageSelect">Page:</label>
+        <select id="pageSelect"></select>
+<!--Popular movies view-->
+        <div class="popular_movies">
+            <h2>Popular Movies</h2>
+            <div id="popular_panel"></div>
+        </div>
+<!--Results view-->
+        <div class="results_panel">
+            <h2>Results</h2>
+            <div class="movie_box">
+        </div>
+<!--Movie Details-->
+        <div class="movie_details">
+            <h2>Movie Details</h2>
+            <div id="details_panel"></div>
+        </div>
+<!--Favorite movies view-->
+        <div class="favorites">
+            <h2>Favorites</h2>
+            <button type="button" id="show">View Favorite Movies</button>
+            <div  id="fav_panel"></div>
+        </div>
 
         <script>
+            let currentPage = 1;
+            let totalPages = 0;
+            let currentQuery = '';
+
             const api_key = ;
             const FIELDS = ;
-
             let searchCount = 0;
 
             $(document).ready(function () {
@@ -66,6 +80,73 @@
                 $("#pagination").empty();
                 for (var i = 1; i <= totalPages; i++) {
                     $("#pagination").append(
+
+
+            // Pagination buttons
+
+                function renderPagination() {
+
+                    const pageCount = Math.ceil(allDocs.length / pageSize);
+
+                    const $pagination = $('#pagination').empty();
+
+                    if (pageCount === 0) return;
+
+                    $('<button type="button"></button>')
+
+                        .text('Previous')
+
+                        .attr('data-page', currentPage - 1)
+
+                        .prop('disabled', currentPage === 1)
+
+                        .appendTo($pagination);
+
+                    for (let i = 1; i <= pageCount; i++) {
+
+                        $('<button type="button"></button>')
+
+                            .text(i)
+
+                            .attr('data-page', i)
+
+                            .toggleClass('active', i === currentPage)
+
+                            .appendTo($pagination);
+
+                    }
+
+                    $('<button type="button"></button>')
+
+                        .text('Next')
+
+                        .attr('data-page', currentPage + 1)
+
+                        .prop('disabled', currentPage === pageCount)
+
+                        .appendTo($pagination);
+
+                    $('<p></p>')
+
+                        .text(`Page ${currentPage} of ${pageCount}`)
+
+                        .appendTo($pagination);
+
+                }
+
+            // Pagination click event
+
+                $('#pagination').on('click', 'button', function () {
+
+                    const requestedPage = Number($(this).attr('data-page'));
+
+                    if (requestedPage >= 1 && requestedPage <= totalPages) {
+
+                        searchMovies(currentQuery, requestPage);
+
+                    }
+
+                });
 
             function search_by_genre () {
             }
