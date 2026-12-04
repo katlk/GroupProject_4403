@@ -1,176 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="movie.css">
-
-        <script src="https://code.jquery.com/jquery-3.7.1.js"
-        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
-        crossorigin="anonymous">
-        </script>
-
-    </head>
-    <!--Main body starting with a header and ending with a footer.-->
-
-    <body>
-<!--Navigation bar-->
-        <header>
-            <h1>Movie Library</h1>
-            <nav>
-                <a href="movie_home.html">Home</a>
-                <a href="favorites.html">Favorites</a>
-            </nav>
-        </header>
-<!--Search button-->
-        <form id="search-form">
-            <input type="text" id="search-input" placeholder="Search for a movie..." required>
-            <button id="search-btn" type="submit">Search</button>
-        </form>
-<!--Genre filter-->
-        <label for="Genre">Genre</label>
-            <input type="text" id="genreTerm">
-            <button id="genreSearch" type="g_button">Search by Genre</button>
-        <label for="pageSelect">Page:</label>
-        <select id="pageSelect"></select>
-<!--Popular movies view-->
-        <div class="popular_movies">
-            <h2>Popular Movies</h2>
-            <div id="popular_panel"></div>
-        </div>
-<!--Results view-->
-        <div class="results_panel">
-            <h2>Results</h2>
-            <div class="movie_box">
-        </div>
-<!--Movie Details-->
-        <div class="movie_details">
-            <h2>Movie Details</h2>
-            <div id="details_panel"></div>
-        </div>
-<!--Favorite movies view-->
-        <div class="favorites">
-            <h2>Favorites</h2>
-            <button type="button" id="show">View Favorite Movies</button>
-            <div  id="fav_panel"></div>
-        </div>
-
-        <script>
-            let currentPage = 1;
-            let totalPages = 0;
-            let currentQuery = '';
-
-            const api_key = ;
-            const FIELDS = ;
-            let searchCount = 0;
-
-            $(document).ready(function () {
-                $('#search-form').on('submit', function (event) {
-                    event.preventDefault();
-                    const query = $('#search-input').val().trim();
-                    if (query) {
-                        searchBooks(query);
-                    }
-                });
-            });
-
-            //Pagination
-            function buildPagination(numFound, currentPage) {
-                var totalPages = Math.min(maxPages, Math.ceil(numFound / pageSize));
-
-                $("#pagination").empty();
-                for (var i = 1; i <= totalPages; i++) {
-                    $("#pagination").append(
-
-
-            // Pagination buttons
-
-                function renderPagination() {
-
-                    const pageCount = Math.ceil(allDocs.length / pageSize);
-
-                    const $pagination = $('#pagination').empty();
-
-                    if (pageCount === 0) return;
-
-                    $('<button type="button"></button>')
-
-                        .text('Previous')
-
-                        .attr('data-page', currentPage - 1)
-
-                        .prop('disabled', currentPage === 1)
-
-                        .appendTo($pagination);
-
-                    for (let i = 1; i <= pageCount; i++) {
-
-                        $('<button type="button"></button>')
-
-                            .text(i)
-
-                            .attr('data-page', i)
-
-                            .toggleClass('active', i === currentPage)
-
-                            .appendTo($pagination);
-
-                    }
-
-                    $('<button type="button"></button>')
-
-                        .text('Next')
-
-                        .attr('data-page', currentPage + 1)
-
-                        .prop('disabled', currentPage === pageCount)
-
-                        .appendTo($pagination);
-
-                    $('<p></p>')
-
-                        .text(`Page ${currentPage} of ${pageCount}`)
-
-                        .appendTo($pagination);
-
-                }
-
-            // Pagination click event
-
-                $('#pagination').on('click', 'button', function () {
-
-                    const requestedPage = Number($(this).attr('data-page'));
-
-                    if (requestedPage >= 1 && requestedPage <= totalPages) {
-
-                        searchMovies(currentQuery, requestPage);
-
-                    }
-
-                });
-
-            function search_by_genre () {
-            }
-
-            function filter_genre() {
-            }
-
-            //Build movie card for each result
-            function build_movie_card() {
-            }
-
-            function loadDescription() {
-                    }
-
-            function popular_movies() {
-            }
-
-                    
-                    
-        </script>
-
-        <footer>
-            <p>Fall 2026 Group Project: IT 4403 W01, Group 14</p>
-        </footer>
-    </body>
-
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Library | Group 14</title>
+<link rel="stylesheet" href="movie.css">
+<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+<script src="config.js" defer></script>
+<script src="movie.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><h1>Movie Library</h1><nav aria-label="Main navigation"><button type="button" id="homeNav">Home</button><button type="button" id="favoritesNav">Favorites</button></nav></header>
+<main id="main">
+<section id="setup" class="panel" hidden><h2>API setup</h2><form id="keyForm"><label for="apiKey">TMDB v3 API key</label><input id="apiKey" type="password" required autocomplete="off"><button>Connect</button></form><p>Enter a key from your TMDB account. It is stored only for this browser session.</p></section>
+<div id="homeView">
+<section class="panel" aria-label="Movie search">
+<form id="search-form" class="search-form"><label for="search-input">Search for movies here.</label><input type="search" id="search-input" placeholder="Search for a movie..." required><button id="search-btn" type="submit">Search</button></form>
+<form id="genreForm"><label for="genreTerm">Genre</label><select id="genreTerm" required><option value="">Choose a genre</option></select><button id="genreSearch" type="submit">Search by Genre</button></form>
+</section>
+<section class="panel" aria-labelledby="resultsHeading"><h2 id="resultsHeading" tabindex="-1">Results</h2><div class="view-pick"><button id="gridButton" aria-pressed="true">Grid</button><button id="listButton" aria-pressed="false">List</button></div><p id="resultStatus" role="status" aria-live="polite">Search for a movie or choose a genre.</p><div class="movie_box movie-grid"></div><div class="page-controls" hidden><label for="pageSelect">Page:</label><select id="pageSelect"></select><div id="pagination" class="pagination" aria-label="Results pages"></div></div></section>
+<section class="panel"><h2>Popular Movies</h2><p id="popularStatus" role="status"></p><div id="popular_movies" class="movie-grid"></div></section>
+</div>
+<section class="panel" id="detailsPanel" hidden><h2 id="detailsHeading" tabindex="-1">Movie Details</h2><p id="detailsStatus" role="status"></p><div id="movie_details"></div></section>
+<section class="panel" id="favoritesPanel" hidden><h2 id="favoritesHeading" tabindex="-1">Favorites</h2><button type="button" id="show">View Favorite Movies</button><p id="favoriteStatus" role="status"></p><div id="favorites" class="movie-grid"></div></section>
+<p id="announcement" class="sr-only" role="status"></p>
+</main>
+<footer><p>Fall 2026 Group Project: IT 4403 W01, Group 14</p><p>Data provided by <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
+</body></html>
